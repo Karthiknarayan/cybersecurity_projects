@@ -14,6 +14,18 @@ A collection of simple cybersecurity-related Python scripts for educational and 
 
 ## Usage
 
+### Browser UI
+
+Start the local UI server from this folder:
+
+```sh
+python app.py
+```
+
+Then open http://127.0.0.1:8000 and choose a project from the sidebar. The UI calls the existing Python functions in `encrypt-decrypt-msg.py`, `password-complexity-checker.py`, and `encrypt-decrypt-image.py`; it does not reimplement their algorithms in JavaScript. Image encryption requires Pillow and NumPy as described below.
+
+The server listens only on this computer. Keylogger and packet-capture entries are shown in the sidebar for reference, but the UI does not start those monitoring scripts.
+
 ### 1. Image Encryption/Decryption
 
 Encrypt or decrypt an image file using a numeric key.

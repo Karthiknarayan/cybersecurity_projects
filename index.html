@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Script Master — Cybersecurity Projects</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">S</div><div class="brand-name">Script<span>Desk</span></div></div>
+      <nav aria-label="Main navigation">
+        <div class="nav-label">WORKSPACE</div>
+        <button class="nav-link active" type="button" data-view="overview"><span class="nav-icon">⌂</span>Overview</button>
+        <div class="nav-label nav-group-label">PROJECTS</div>
+        <button class="nav-link" type="button" data-view="cipher"><span class="nav-icon">🔐</span>Message Cipher</button>
+        <button class="nav-link" type="button" data-view="password"><span class="nav-icon">🛡</span>Password Checker</button>
+        <button class="nav-link" type="button" data-view="image"><span class="nav-icon">▧</span>Image Transform</button>
+        <div class="nav-label nav-group-label">MONITORING SCRIPTS</div>
+        <button class="nav-link" type="button" data-view="keylogger"><span class="nav-icon">⌨</span>Keylogger</button>
+        <button class="nav-link" type="button" data-view="packets"><span class="nav-icon">⌁</span>Packet Capture</button>
+        <button class="nav-link" type="button" data-view="history"><span class="nav-icon">◷</span>Run history</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-card">
+          <div class="local-status"><span class="status-dot"></span>Private by design</div>
+          <p>Tools call your Python scripts through a server bound to this computer only.</p>
+      100100  </div>
+      </div>
+    </aside>
+
+    <main class="main" id="top">
+      <div class="topbar">
+        <div class="breadcrumb">Workspace <span> / </span> <strong>Script runner</strong></div>
+        <div class="avatar" aria-label="Local workspace">✦</div>
+      </div>
+      <div class="eyebrow">Cybersecurity projects</div>
+      <h1 id="page-title">Overview</h1>
+      <p class="intro" id="page-intro">Choose a project from the sidebar to get started.</p>
+
+      <section id="overview-view" class="view-section">
+        <div class="overview-card">
+          <div class="overview-symbol">◈</div>
+          <div>
+            <h2>Welcome to ScriptDesk</h2>
+            <p>Select Message Cipher, Password Checker, or Image Transform from the left menu. Each section uses the existing Python script.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="tool-view" class="workspace view-section hidden" aria-label="Script workspace">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title" id="form-title">Message Cipher</h2>
+              <p class="panel-subtitle" id="form-subtitle">Enter a message and choose how to transform it.</p>
+            </div>
+            <span class="local-tag">● Runs locally</span>
+          </div>
+          <div class="panel-body">
+            <form id="runner-form" novalidate>
+              <div id="cipher-fields">
+                <div class="two-col">
+                  <div class="field">
+                    <label for="cipher-mode">Action</label>
+                    <select class="control" id="cipher-mode">
+                      <option value="encrypt">Encrypt</option>
+                      <option value="decrypt">Decrypt</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="cipher-shift">Shift value</label>
+                    <input class="control" id="cipher-shift" type="number" value="3" step="1">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="cipher-message">Your message</label>
+                  <textarea class="control" id="cipher-message" placeholder="Type or paste a message…" required></textarea>
+                </div>
+              </div>
+
+              <div id="password-fields" class="hidden">
+                <div class="field">
+                  <label for="password-input">Password to check</label>
+                  <input class="control" id="password-input" type="password" autocomplete="new-password" placeholder="Enter a password to check">
+                  <p class="hint">Checked by your local Python script. The password is not saved or sent outside this computer.</p>
+                </div>
+              </div>
+
+              <div id="image-fields" class="hidden">
+                <div class="field">
+                  <span class="field-label">Image file</span>
+                  <label class="file-drop" for="image-file">
+                    <strong id="file-name">Choose an image to upload</strong>
+                    <span>PNG, JPG, GIF, or BMP</span>
+                    <input id="image-file" type="file" accept="image/png,image/jpeg,image/gif,image/bmp">
+                  </label>
+                </div>
+                <div class="two-col">
+                  <div class="field">
+                    <label for="image-mode">Action</label>
+                    <select class="control" id="image-mode">
+                      <option value="encrypt">Encrypt</option>
+                      <option value="decrypt">Decrypt</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="image-key">Integer key</label>
+                    <input class="control" id="image-key" type="number" value="7" step="1">
+                  </div>
+                </div>
+              </div>
+
+              <button class="run-button" id="run-button" type="submit"><span>▶</span><span id="run-label">Run Message Cipher</span></button>
+              <p class="notice">Sent only to the local Python server. Inputs are not saved.</p>
+            </form>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Output</h2>
+              <p class="panel-subtitle">Your result will appear here.</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="result-box" id="result-box" aria-live="polite">
+              <div class="result-empty"><span>✦</span><p>Ready when you are</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="history-view" class="view-section hidden" aria-label="Run history">
+        <div class="panel history-panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Recent runs</h2>
+              <p class="panel-subtitle">Run history is kept for this browser session only.</p>
+            </div>
+            <span id="history-count" class="local-tag">This session</span>
+          </div>
+          <div class="panel-body">
+            <div class="history-list" id="history-list"><div class="history-empty">Your runs will show up here.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="restricted-view" class="view-section hidden" aria-label="Monitoring script information">
+        <div class="panel restricted-panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title" id="restricted-title">Monitoring script</h2>
+              <p class="panel-subtitle">Listed from the existing project files</p>
+            </div>
+            <span class="restricted-tag">Not runnable here</span>
+          </div>
+          <div class="panel-body">
+            <div class="monitoring-note" id="restricted-note"></div>
+            <p class="restricted-detail">This UI does not start background monitoring or capture activity. The existing Python file remains unchanged.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script>
+    const navLinks = [...document.querySelectorAll(".nav-link[data-view]")];
+    const pageTitle = document.getElementById("page-title");
+    const pageIntro = document.getElementById("page-intro");
+    const formTitle = document.getElementById("form-title");
+    const formSubtitle = document.getElementById("form-subtitle");
+    const runLabel = document.getElementById("run-label");
+    const runButton = document.getElementById("run-button");
+    const resultBox = document.getElementById("result-box");
+    const historyList = document.getElementById("history-list");
+    const historyCount = document.getElementById("history-count");
+    const toast = document.getElementById("toast");
+    let activeProject = "cipher";
+    let selectedImage = null;
+    let imageOutputUrl = null;
+    let history = [];
+
+    const projectInfo = {
+      cipher: {
+        title: "Message Cipher",
+        subtitle: "Enter a message and choose how to transform it.",
+        button: "Run Message Cipher"
+      },
+      password: {
+        title: "Password Checker",
+        subtitle: "Check password criteria and see practical feedback.",
+        button: "Check Password"
+      },
+      image: {
+        title: "Image Transform",
+        subtitle: "Choose an image and apply a reversible pixel shift.",
+        button: "Run Image Transform"
+      }
+    };
+
+    function selectProject(project) {
+      activeProject = project;
+      document.getElementById("cipher-fields").classList.toggle("hidden", project !== "cipher");
+      document.getElementById("password-fields").classList.toggle("hidden", project !== "password");
+      document.getElementById("image-fields").classList.toggle("hidden", project !== "image");
+      formTitle.textContent = projectInfo[project].title;
+      formSubtitle.textContent = projectInfo[project].subtitle;
+      runLabel.textContent = projectInfo[project].button;
+      resultBox.innerHTML = '<div class="result-empty"><span>✦</span><p>Ready when you are</p></div>';
+    }
+
+    const viewInfo = {
+      overview: {
+        title: "Overview",
+        intro: "Choose a project from the sidebar to get started."
+      },
+      keylogger: {
+        title: "Keylogger",
+        intro: "Existing project: keylogger.py",
+        note: "The keylogger records keystrokes to a file. Running it through this interface could capture private input, so it is listed here but cannot be started from the UI."
+      },
+      packets: {
+        title: "Packet Capture",
+        intro: "Existing project: packets.py",
+        note: "Packet capture can collect network traffic and payloads. It is listed here for awareness but cannot be started from the UI."
+      },
+      history: {
+        title: "Run history",
+        intro: "Review runs made during this browser session."
+      }
+    };
+
+    function showView(view) {
+      const isTool = Object.hasOwn(projectInfo, view);
+      const targetSection = isTool
+        ? "tool-view"
+        : view === "keylogger" || view === "packets"
+          ? "restricted-view"
+          : `${view}-view`;
+      document.querySelectorAll(".view-section").forEach(section => {
+        section.classList.toggle("hidden", section.id !== targetSection);
+      });
+      navLinks.forEach(link => link.classList.toggle("active", link.dataset.view === view));
+
+      if (isTool) {
+        selectProject(view);
+        pageTitle.textContent = projectInfo[view].title;
+        pageIntro.textContent = projectInfo[view].subtitle;
+        return;
+      }
+
+      const info = viewInfo[view];
+      pageTitle.textContent = info.title;
+      pageIntro.textContent = info.intro;
+      if (view === "keylogger" || view === "packets") {
+        document.getElementById("restricted-title").textContent = info.title;
+        document.getElementById("restricted-note").textContent = info.note;
+      }
+    }
+
+    navLinks.forEach(link => {
+      link.addEventListener("click", () => showView(link.dataset.view));
+    });
+
+    document.getElementById("image-file").addEventListener("change", event => {
+      selectedImage = event.target.files[0] || null;
+      document.getElementById("file-name").textContent = selectedImage ? selectedImage.name : "Choose an image to upload";
+    });
+
+    document.getElementById("runner-form").addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!Object.hasOwn(projectInfo, activeProject)) return;
+      runButton.disabled = true;
+      try {
+        const payload = await getProjectInput();
+        const response = await fetch("/api/run", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "The Python script could not run.");
+        renderProjectResult(result);
+      } catch (error) {
+        const message = error instanceof TypeError
+          ? "Cannot reach the local Python server. Start it with: python app.py"
+          : error instanceof Error ? error.message : "Something went wrong while running this tool.";
+        showError(message);
+      } finally {
+        runButton.disabled = false;
+      }
+    });
+
+    async function getProjectInput() {
+      if (activeProject === "cipher") {
+        return {
+          project: "cipher",
+          mode: document.getElementById("cipher-mode").value,
+          shift: Number(document.getElementById("cipher-shift").value),
+          message: document.getElementById("cipher-message").value
+        };
+      }
+      if (activeProject === "password") {
+        return { project: "password", password: document.getElementById("password-input").value };
+      }
+      if (!selectedImage) throw new Error("Choose an image file first.");
+      const binary = new Uint8Array(await selectedImage.arrayBuffer());
+      let binaryString = "";
+      for (let offset = 0; offset < binary.length; offset += 0x8000) {
+        binaryString += String.fromCharCode(...binary.subarray(offset, offset + 0x8000));
+      }
+      return {
+        project: "image",
+        filename: selectedImage.name,
+        image: btoa(binaryString),
+        mode: document.getElementById("image-mode").value,
+        key: Number(document.getElementById("image-key").value)
+      };
+    }
+
+    function renderProjectResult(response) {
+      if (response.project === "cipher") {
+        const mode = document.getElementById("cipher-mode").value;
+        renderTextResult(mode === "encrypt" ? "Encrypted message" : "Decrypted message", response.result);
+        addHistory(`${mode === "encrypt" ? "Encrypted" : "Decrypted"} a message`);
+      } else if (response.project === "password") {
+        renderPasswordResult(response.result);
+        addHistory(`Checked password strength — ${response.result.strength}`);
+        document.getElementById("password-input").value = "";
+      } else if (response.project === "image") {
+        const mode = document.getElementById("image-mode").value;
+        const binary = atob(response.result);
+        const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
+        if (imageOutputUrl) URL.revokeObjectURL(imageOutputUrl);
+        imageOutputUrl = URL.createObjectURL(new Blob([bytes], { type: response.content_type }));
+        renderImageResult(imageOutputUrl, mode);
+        addHistory(`${mode === "encrypt" ? "Encrypted" : "Decrypted"} an image`);
+      }
+    }
+
+    function renderTextResult(label, output) {
+      resultBox.innerHTML = `
+        <div class="result-label">${label}</div>
+        <div class="result-content" id="text-result"></div>
+        <div class="result-actions"><button class="small-button" id="copy-result" type="button">Copy result</button></div>`;
+      document.getElementById("text-result").textContent = output;
+      document.getElementById("copy-result").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(output);
+          showToast("Copied to clipboard");
+        } catch {
+          showError("Clipboard access is unavailable in this browser.");
+        }
+      });
+    }
+
+    function renderPasswordResult(result) {
+      const className = result.strength.toLowerCase();
+      resultBox.innerHTML = `
+        <div class="result-label">Password strength</div>
+        <div class="strength-row"><span class="strength-name ${className}" id="strength-name"></span><span class="result-content" id="strength-score"></span></div>
+        <div class="score-track"><div class="score-fill" id="score-fill"></div></div>
+        <div class="result-content" id="password-feedback"></div>`;
+      document.getElementById("strength-name").textContent = result.strength;
+      document.getElementById("strength-score").textContent = `${result.score}/5 checks`;
+      document.getElementById("score-fill").style.width = `${result.score * 20}%`;
+      document.getElementById("password-feedback").textContent = result.feedback || "All password checks passed.";
+    }
+
+    function renderImageResult(url, mode) {
+      resultBox.innerHTML = `
+        <div class="result-label">${mode === "encrypt" ? "Encrypted image" : "Decrypted image"}</div>
+        <div class="result-content">Your transformed image is ready to download.</div>
+        <div class="result-actions"><a class="small-button" href="${url}" download="transformed-image.png">Download PNG</a></div>`;
+    }
+
+    function showError(message) {
+      resultBox.innerHTML = '<div class="result-label">Could not run</div><div class="result-content" id="error-message"></div>';
+      document.getElementById("error-message").textContent = message;
+    }
+
+    function addHistory(description) {
+      history.unshift({ description, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
+      history = history.slice(0, 5);
+      historyCount.textContent = `${history.length} ${history.length === 1 ? "run" : "runs"} this session`;
+      if (!history.length) return;
+      historyList.innerHTML = history.map(item => `
+        <div class="history-item"><span class="history-dot"></span><span class="history-text"></span><span class="history-time"></span></div>
+      `).join("");
+      [...historyList.querySelectorAll(".history-item")].forEach((item, index) => {
+        item.querySelector(".history-text").textContent = history[index].description;
+        item.querySelector(".history-time").textContent = history[index].time;
+      });
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+  </script>
+</body>
+</html>
