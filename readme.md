@@ -71,8 +71,13 @@ python password-complexity-checker.py
 ## Requirements
 
 - Python 3.x
-- [Pillow](https://pypi.org/project/Pillow/) (`pip install pillow`) for image encryption
-- [numpy](https://pypi.org/project/numpy/) (`pip install numpy`) for image encryption
+- Install the dependencies used by the browser UI and image encryption with:
+
+  ```sh
+  python -m pip install -r requirement.txt
+  ```
+
+- The requirements file includes [Pillow](https://pypi.org/project/Pillow/) and [NumPy](https://pypi.org/project/numpy/) for image encryption.
 - [scapy](https://pypi.org/project/scapy/) (`pip install scapy`) for packet sniffing
 - [pynput](https://pypi.org/project/pynput/) (`pip install pynput`) for keylogger
 
