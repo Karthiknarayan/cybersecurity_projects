@@ -1,3 +1,9 @@
+<p align="center">
+  <img src="assets/scriptdesk-banner.png"
+       width="100%"
+       alt="ScriptDesk v2.0.1">
+</p>
+
 # Cybersecurity Projects
 
 A collection of simple cybersecurity-related Python scripts for educational and demonstration purposes.
